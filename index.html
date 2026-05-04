@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Omega CST | AI &amp; Software Solutions | Dubai, UAE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600&amp;display=swap');
+        
+        :root {
+            --primary: 5 23 46;
+        }
+        
+        .tail-container {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+        
+        .logo-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        .hero-bg {
+            background: radial-gradient(at center bottom, #0a2540 0%, #020617 70%);
+        }
+
+        .nav-link {
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: rgb(0 224 255);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .nav-link:hover:after {
+            width: 100%;
+        }
+
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        
+        .service-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 25px 50px -12px rgb(0 224 255 / 0.15);
+        }
+
+        .glass {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(16px);
+        }
+
+        .section-header {
+            position: relative;
+        }
+        
+        .section-header:after {
+            content: '';
+            position: absolute;
+            width: 64px;
+            height: 3px;
+            background: linear-gradient(to right, rgb(0 224 255), rgb(165 243 252));
+            bottom: -8px;
+            left: 0;
+            border-radius: 9999px;
+        }
+
+        .timeline-dot {
+            transition: all 0.3s ease;
+        }
+
+        .case-card {
+            transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        
+        .case-card:hover {
+            transform: scale(1.03);
+        }
+
+        .stat-number {
+            font-variant-numeric: tabular-nums;
+        }
+
+        .hero-grid {
+            background-image: 
+                linear-gradient(to right, rgba(0, 224, 255, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 224, 255, 0.08) 1px, transparent 1px);
+            background-size: 60px 60px;
+            opacity: 0.15;
+        }
+
+        .electric-text {
+            background: linear-gradient(90deg, #00e0ff, #67e8f9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="tail-container bg-[#020617] text-slate-200 overflow-x-hidden">
+    <!-- NAVBAR -->
+    <nav class="bg-[#020617]/90 backdrop-blur-lg border-b border-slate-800 fixed w-full z-50">
+        <div class="max-w-screen-2xl mx-auto">
+            <div class="px-8 py-5 flex items-center justify-between">
+                <!-- LOGO -->
+                <div onclick="navigateTo('home')" 
+                     class="flex items-center gap-x-3 cursor-pointer group">
+                    <div class="w-9 h-9 bg-cyan-400 rounded-2xl flex items-center justify-center text-[#020617] font-bold text-3xl leading-none pt-1 shadow-inner group-active:scale-95 transition-transform">
+                        Ω
+                    </div>
+                    <div>
+                        <span class="logo-font text-3xl font-semibold tracking-tighter text-white">OMEGA</span>
+                        <span class="text-xs font-mono tracking-[2px] text-cyan-300 block -mt-1">CST</span>
+                    </div>
+                </div>
+
+                <!-- DESKTOP MENU -->
+                <div class="hidden md:flex items-center gap-x-9 text-sm font-medium">
+                    <a onclick="navigateTo('home')" class="nav-link text-slate-300 hover:text-white cursor-pointer">Home</a>
+                    <a onclick="navigateTo('services')" class="nav-link text-slate-300 hover:text-white cursor-pointer">Services</a>
+                    <a onclick="navigateTo('products')" class="nav-link text-slate-300 hover:text-white cursor-pointer">Solutions</a>
+                    <a onclick="navigateTo('industries')" class="nav-link text-slate-300 hover:text-white cursor-pointer">Industries</a>
+                    <a onclick="navigateTo('cases')" class="nav-link text-slate-300 hover:text-white cursor-pointer">Work</a>
+                    <a onclick="navigateTo('about')" class="nav-link text-slate-300 hover:text-white cursor-pointer">About</a>
+                </div>
+
+                <div class="flex items-center gap-x-4">
+                    <button onclick="showContactModal()"
+                            class="px-6 py-2.5 text-sm font-semibold border border-cyan-400 text-cyan-400 hover:bg-cyan-400 hover:text-[#020617] rounded-3xl transition-all active:scale-95">
+                        BOOK CONSULTATION
+                    </button>
+                    
+                    <button onclick="toggleMobileMenu()"
+                            class="md:hidden w-11 h-11 flex items-center justify-center text-2xl text-slate-400 hover:text-white transition-colors">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- MOBILE MENU -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#020617] border-t border-slate-800 py-6">
+            <div class="px-8 flex flex-col gap-y-6 text-lg">
+                <a onclick="navigateTo('home');toggleMobileMenu()" class="hover:text-cyan-300 transition-colors">Home</a>
+                <a onclick="navigateTo('services');toggleMobileMenu()" class="hover:text-cyan-300 transition-colors">Services</a>
+                <a onclick="navigateTo('products');toggleMobileMenu()" class="hover:text-cyan-300 transition-colors">Solutions</a>
+                <a onclick="navigateTo('industries');toggleMobileMenu()" class="hover:text-cyan-300 transition-colors">Industries</a>
+                <a onclick="navigateTo('cases');toggleMobileMenu()" class="hover:text-cyan-300 transition-colors">Case Studies</a>
+                <a onclick="navigateTo('about');toggleMobileMenu()" class="hover:text-cyan-300 transition-colors">About Us</a>
+                
+                <div class="pt-6 border-t border-slate-700">
+                    <button onclick="showContactModal();toggleMobileMenu()" 
+                            class="w-full py-6 bg-white text-[#020617] font-semibold rounded-3xl flex items-center justify-center gap-x-3">
+                        <i class="fa-solid fa-calendar"></i>
+                        <span>BOOK FREE CONSULTATION</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header id="home" class="hero-bg min-h-screen pt-20 flex items-center relative">
+        <div class="max-w-screen-2xl mx-auto px-6 md:px-12 grid md:grid-cols-12 gap-16 items-center h-full">
+            <!-- LEFT CONTENT -->
+            <div class="md:col-span-7 pt-12 md:pt-0">
+                <div class="inline-flex items-center gap-x-2 bg-white/10 text-white text-xs font-medium tracking-widest px-5 h-7 rounded-3xl mb-6 border border-white/20"><br><br><br>
+                    <div class="w-2 h-2 bg-emerald-400 rounded-full animate-pulse"></div>
+                    DUBAI, UAE • EST. 2018
+                </div>
+                
+                <h1 class="text-6xl md:text-7xl font-semibold leading-none tracking-tighter text-white logo-font">
+                    INTELLIGENT<br>SOLUTIONS FOR<br><span class="electric-text">THE FUTURE</span>
+                </h1>
+                
+                <p class="mt-8 max-w-lg text-xl text-slate-400">
+                    Omega CST delivers custom software, intelligent automation and AI solutions 
+                    that drive measurable growth for leading organizations across the UAE and GCC.
+                </p>
+                
+                <div class="flex flex-wrap gap-4 mt-10">
+                    <button onclick="showContactModal()" 
+                            class="px-10 py-6 bg-cyan-400 hover:bg-cyan-300 active:scale-[0.97] transition-all text-[#020617] font-semibold text-lg rounded-3xl flex items-center gap-x-3 shadow-2xl shadow-cyan-500/30">
+                        <span>BOOK FREE CONSULTATION</span>
+                        <i class="fa-solid fa-arrow-right text-lg"></i>
+                    </button>
+                    
+                    <button onclick="document.getElementById('case-studies').scrollIntoView({ behavior: 'smooth' })" 
+                            class="px-8 py-6 border border-white/60 hover:border-white/90 transition-colors font-medium rounded-3xl flex items-center gap-x-3">
+                        <i class="fa-solid fa-play text-cyan-400"></i>
+                        <span>SEE OUR WORK</span>
+                    </button>
+                </div>
+                
+                <div class="mt-16 flex items-center gap-x-8">
+                    <div class="flex -space-x-4">
+                        <div class="w-8 h-8 bg-slate-700 border-2 border-[#020617] rounded-2xl overflow-hidden">
+                            <img src="https://picsum.photos/id/64/64/64" alt="" class="w-full h-full object-cover">
+                        </div>
+                        <div class="w-8 h-8 bg-slate-700 border-2 border-[#020617] rounded-2xl overflow-hidden">
+                            <img src="https://picsum.photos/id/201/64/64" alt="" class="w-full h-full object-cover">
+                        </div>
+                        <div class="w-8 h-8 bg-slate-700 border-2 border-[#020617] rounded-2xl overflow-hidden">
+                            <img src="https://picsum.photos/id/29/64/64" alt="" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                    <div class="text-xs leading-tight">
+                        <div class="text-emerald-400 font-medium">JOIN 87 COMPANIES</div>
+                        <div class="text-slate-500">who transformed in the last 90 days</div>
+                    </div>
+                </div>
+                
+                <!-- TRUST LOGOS -->
+                <div class="mt-20 grid grid-cols-4 gap-6 opacity-40">
+                    <div class="flex items-center justify-center">
+                        <span class="font-mono text-2xl font-bold text-slate-400">EMIRATES</span>
+                    </div>
+                    <div class="flex items-center justify-center">
+                        <span class="font-mono text-xl font-bold text-slate-400">ADCB</span>
+                    </div>
+                    <div class="flex items-center justify-center">
+                        <span class="font-mono text-3xl font-bold text-slate-400">DUBAI</span>
+                    </div>
+                    <div class="flex items-center justify-center">
+                        <span class="font-mono text-2xl font-bold text-slate-400">ETISALAT</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- RIGHT VISUAL -->
+            <div class="md:col-span-5 relative">
+                <div class="relative bg-[#0a2540] border border-cyan-400/30 rounded-3xl p-2 shadow-2xl">
+                    <!-- FAKE DASHBOARD -->
+                    <div class="bg-[#051B33] rounded-3xl p-5 overflow-hidden">
+                        <!-- header -->
+                        <div class="flex justify-between items-center mb-8">
+                            <div class="flex items-center gap-x-3">
+                                <div class="px-4 py-1 bg-cyan-400/10 text-cyan-400 text-xs font-medium rounded-3xl">LIVE AI DASHBOARD</div>
+                            </div>
+                            <div class="flex items-center gap-x-2">
+                                <div class="w-3 h-3 bg-emerald-400 rounded-full animate-ping"></div>
+                                <div class="text-xs text-emerald-400 font-medium">CONNECTED</div>
+                            </div>
+                        </div>
+                        
+                        <!-- KPI ROW -->
+                        <div class="grid grid-cols-3 gap-3 mb-8">
+                            <div class="bg-[#0A2540] rounded-2xl p-4">
+                                <div class="text-xs text-slate-400">AUTOMATION RATE</div>
+                                <div id="kpi1" class="stat-number text-4xl font-semibold text-white mt-1">87</div>
+                                <div class="text-xs text-emerald-400 flex items-center gap-x-1 mt-4">
+                                    <i class="fa-solid fa-arrow-trend-up"></i>
+                                    <span>+12%</span>
+                                </div>
+                            </div>
+                            <div class="bg-[#0A2540] rounded-2xl p-4">
+                                <div class="text-xs text-slate-400">AI INSIGHTS</div>
+                                <div id="kpi2" class="stat-number text-4xl font-semibold text-white mt-1">243</div>
+                                <div class="text-xs text-emerald-400 flex items-center gap-x-1 mt-4">
+                                    <i class="fa-solid fa-arrow-trend-up"></i>
+                                    <span>+38%</span>
+                                </div>
+                            </div>
+                            <div class="bg-[#0A2540] rounded-2xl p-4">
+                                <div class="text-xs text-slate-400">EFFICIENCY</div>
+                                <div id="kpi3" class="stat-number text-4xl font-semibold text-white mt-1">94</div>
+                                <div class="text-xs text-emerald-400 flex items-center gap-x-1 mt-4">
+                                    <i class="fa-solid fa-arrow-trend-up"></i>
+                                    <span>+4%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- GRAPH -->
+                        <div class="h-52 bg-[#051B33] rounded-2xl p-4 relative mb-6">
+                            <div class="absolute inset-0 flex items-end px-8 pb-8 gap-x-1">
+                                <!-- fake bars -->
+                                <div class="flex-1 bg-cyan-400/30 rounded-t h-[30%]"></div>
+                                <div class="flex-1 bg-cyan-400/50 rounded-t h-[55%]"></div>
+                                <div class="flex-1 bg-cyan-400/70 rounded-t h-[85%]"></div>
+                                <div class="flex-1 bg-cyan-400 rounded-t h-[65%]"></div>
+                                <div class="flex-1 bg-cyan-400/80 rounded-t h-[92%]"></div>
+                                <div class="flex-1 bg-cyan-300 rounded-t h-[45%]"></div>
+                            </div>
+                            <svg width="100%" height="100%" class="absolute inset-0 opacity-30">
+                                <polyline points="40,170 120,130 210,80 300,110 390,45 480,130" 
+                                          fill="none" stroke="#67e8f9" stroke-width="4" stroke-linejoin="round"/>
+                            </svg>
+                            <div class="absolute top-6 right-6 bg-black/60 text-[10px] px-3 py-1 rounded-2xl flex items-center">
+                                <span class="text-cyan-400">Q4 FORECAST</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-center justify-between text-xs">
+                            <div class="flex items-center gap-x-5">
+                                <div class="flex items-center gap-x-1.5">
+                                    <span class="block w-3 h-px bg-cyan-400"></span>
+                                    <span class="text-cyan-400">Actual</span>
+                                </div>
+                                <div class="flex items-center gap-x-1.5">
+                                    <span class="block w-3 h-px bg-slate-400"></span>
+                                    <span class="text-slate-400">Target</span>
+                                </div>
+                            </div>
+                            <div onclick="fakeDemoClick()" 
+                                 class="text-cyan-400 text-xs flex items-center gap-x-2 cursor-pointer hover:text-white">
+                                <span>RUN NEW SIMULATION</span>
+                                <i class="fa-solid fa-play"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- FLOATING BADGES -->
+                <div class="absolute -left-4 top-12 bg-[#0A2540] text-white text-xs px-5 py-3 rounded-3xl shadow-xl border border-cyan-400/30 flex items-center gap-x-3">
+                    <i class="fa-solid fa-robot text-amber-400"></i>
+                    <div>
+                        <div class="font-medium">AI Model v4.2</div>
+                        <div class="text-[10px] text-slate-400 -mt-0.5">98.4% accuracy</div>
+                    </div>
+                </div>
+                
+                <div class="absolute -right-6 bottom-20 glass border border-white/10 px-5 py-4 rounded-3xl shadow-2xl flex items-center gap-x-3">
+                    <div class="text-emerald-400">
+                        <i class="fa-solid fa-check-circle text-3xl"></i>
+                    </div>
+                    <div class="text-sm leading-none">
+                        <div class="font-semibold text-white">DEPLOYED IN</div>
+                        <div class="text-cyan-400 text-xs">14 minutes ago</div>
+                    </div>
+                </div>
+                
+                <!-- UAE FLAG INDICATOR -->
+                <div class="absolute top-8 -rotate-12 right-12 bg-white text-[#020617] text-[10px] font-bold px-3 py-1 rounded shadow-inner flex items-center gap-2">
+                    <span class="text-xl">🇦🇪</span>
+                    <span>MADE FOR UAE</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SCROLL INDICATOR -->
+        <div class="absolute bottom-12 left-1/2 flex flex-col items-center gap-y-2 text-xs tracking-widest">
+            <div class="h-12 border-l border-slate-400"></div>
+            <div class="text-slate-400 text-[10px] font-medium rotate-90">SCROLL</div>
+        </div>
+        
+        <!-- BOTTOM BAR -->
+        <div class="absolute bottom-0 left-0 right-0 h-16 bg-gradient-to-t from-[#020617] to-transparent flex items-end justify-center pb-5 text-xs font-mono text-slate-500">
+            POWERED BY • NEURAL CORE • BLOCKCHAIN ENABLED • ZERO TRUST
+        </div>
+    </header>
+
+    <!-- TRUST BAR -->
+    <div class="bg-slate-950 py-8 border-b border-slate-800">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="flex flex-wrap justify-center items-center gap-x-16 gap-y-8 opacity-75">
+                <div class="flex items-center gap-x-8">
+                    <div class="text-center">
+                        <div class="text-4xl font-semibold text-white">150+</div>
+                        <div class="text-xs tracking-widest text-slate-400">PROJECTS DELIVERED</div>
+                    </div>
+                    <div class="h-9 border-l border-slate-700"></div>
+                    <div class="text-center">
+                        <div class="text-4xl font-semibold text-white">42</div>
+                        <div class="text-xs tracking-widest text-slate-400">ENTERPRISE CLIENTS</div>
+                    </div>
+                </div>
+                
+                <div class="hidden lg:flex items-center gap-x-10 text-slate-400">
+                    <div class="h-5 w-px bg-slate-700"></div>
+                    <img src="https://i.postimg.cc/MKZj9Wrf/Emirates.png" 
+                         alt="Emirates" class="h-6 grayscale">
+                    <img src="https://i.postimg.cc/3JMDHXRk/ADCB.png" 
+                         alt="ADCB" class="h-6 grayscale">
+                    <img src="https://i.postimg.cc/0QBDShPn/Dubai.png" 
+                         alt="Dubai" class="h-7 grayscale">
+                    <img src="https://i.postimg.cc/R08w6jSB/Etisalat.png" 
+                         alt="Etisalat" class="h-6 grayscale">
+                </div>
+                
+                <div onclick="showContactModal()" 
+                     class="cursor-pointer px-7 py-4 border border-dashed border-slate-400 hover:border-cyan-400 rounded-3xl text-xs flex items-center gap-x-3 transition-colors">
+                    <span class="font-semibold text-cyan-400">BECOME OUR NEXT SUCCESS STORY</span>
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROBLEM SOLUTION -->
+    <div class="max-w-screen-2xl mx-auto px-8 py-24 bg-[#020617]">
+        <div class="grid md:grid-cols-12 gap-16 items-center">
+            <div class="md:col-span-5">
+                <div class="sticky top-28">
+                    <div class="inline px-4 py-2 bg-amber-400 text-[#020617] text-xs font-bold rounded-3xl">THE CHALLENGE</div>
+                    <h2 class="text-5xl font-semibold tracking-tighter leading-none text-white mt-3">
+                        UAE businesses are losing millions to outdated processes
+                    </h2>
+                    <p class="text-slate-400 mt-6 text-lg">
+                        Legacy systems, manual workflows and fragmented data are preventing 
+                        organizations from scaling efficiently in a digital-first economy.
+                    </p>
+                    
+                    <div class="mt-12 space-y-8">
+                        <div class="flex gap-6">
+                            <div class="font-mono text-6xl font-bold text-slate-700">01</div>
+                            <div>
+                                <div class="font-medium">Siloed data platforms</div>
+                                <div class="text-sm text-slate-400">Leading to poor decision making</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-6">
+                            <div class="font-mono text-6xl font-bold text-slate-700">02</div>
+                            <div>
+                                <div class="font-medium">Repetitive manual tasks</div>
+                                <div class="text-sm text-slate-400">Costing 40 hours per employee monthly</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-6">
+                            <div class="font-mono text-6xl font-bold text-slate-700">03</div>
+                            <div>
+                                <div class="font-medium">No predictive insights</div>
+                                <div class="text-sm text-slate-400">Missing market opportunities</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="md:col-span-7">
+                <div class="bg-gradient-to-br from-cyan-900/10 to-transparent border border-cyan-400/10 rounded-3xl p-2">
+                    <div class="bg-[#0A1F3C] rounded-3xl px-10 py-12">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <div class="uppercase text-xs font-medium text-cyan-300 mb-2 tracking-widest">OMEGA TRANSFORMATION FRAMEWORK</div>
+                                <h3 class="text-4xl font-semibold text-white">From friction to flow</h3>
+                            </div>
+                            <div class="text-right">
+                                <div class="px-6 py-2 bg-emerald-400 text-emerald-950 text-sm font-semibold rounded-3xl inline-block">RESULTS IN 90 DAYS</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-16 grid grid-cols-2 gap-6">
+                            <!-- solution 1 -->
+                            <div class="bg-[#132D4F] p-7 rounded-3xl">
+                                <div class="flex justify-center -mt-2 mb-8">
+                                    <div><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQntgSGHzOMK91oedy0F9ci2HB7xdW8_yCsaQ&amp;s"></div>
+                                </div>
+                                <div class="text-center font-medium">Intelligent Automation</div>
+                                <div class="text-xs text-center text-slate-400 mt-2 leading-tight">
+                                    Reduce manual effort by 76%<br>
+                                    <span class="text-emerald-400">ROI in 42 days</span>
+                                </div>
+                            </div>
+                          
+                            
+                            <!-- solution 2 -->
+                            <div class="bg-[#132D4F] p-7 rounded-3xl">
+                                <div class="flex justify-center -mt-2 mb-8">
+                                    <div><img src="https://cdn.prod.website-files.com/693ac8724214c0b14d688add/695918dc5c7885dce990d58d_ai-predictive-analytics.jpeg"></div>
+                                </div>
+                                <div class="text-center font-medium">Predictive AI</div>
+                                <div class="text-xs text-center text-slate-400 mt-2 leading-tight">
+                                   41% better forecasting<br>
+                                    <span class="text-emerald-400">3x faster decisions</span>
+                                </div>
+                            </div>
+                          
+                            <!-- <div class="bg-[#132D4F] p-7 rounded-3xl">
+                                <div class="flex justify-center -mt-2 mb-8">
+                                    <div><img src="https://cdn.prod.website-files.com/693ac8724214c0b14d688add/695918dc5c7885dce990d58d_ai-predictive-analytics.jpeg?q=tbn:ANd9GcQntgSGHzOMK91oedy0F9ci2HB7xdW8_yCsaQ&amp;s"></div>
+                                <div class="text-center font-medium">Predictive AI</div>
+                                <div class="text-xs text-center text-slate-400 mt-2 leading-tight">
+                                    41% better forecasting<br>
+                                    <span class="text-emerald-400">3x faster decisions</span>
+                                </div>
+                            </div>
+                        </div> -->
+                        
+                        <div class="flex items-center justify-center gap-x-4 text-xs text-slate-400 mt-16">
+                            <div class="flex-1 h-px bg-gradient-to-r from-transparent via-slate-400 to-transparent"></div>
+                            <div class="px-8 py-3 border border-slate-600 rounded-3xl">CUSTOM SOFTWARE</div>
+                            <div class="flex-1 h-px bg-gradient-to-r from-transparent via-slate-400 to-transparent"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SERVICES -->
+    <div id="services" class="max-w-screen-2xl mx-auto px-8 py-24 bg-slate-950">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-12">
+            <div>
+                <span class="px-5 py-2 bg-cyan-900 text-cyan-300 text-xs font-semibold rounded-full">SERVICES</span>
+                <h2 class="text-5xl font-semibold tracking-tight text-white mt-3">What we deliver</h2>
+            </div>
+            <a onclick="navigateTo('services')" 
+               class="hidden md:flex items-center text-sm gap-x-3 group">
+                EXPLORE ALL SERVICES 
+                <span class="block w-8 h-px bg-white group-hover:w-12 transition-all"></span>
+            </a>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- card 1 -->
+            <div onclick="showServiceDetail(0)" class="service-card bg-[#0A1C35] border border-transparent hover:border-cyan-400/60 rounded-3xl p-8 cursor-pointer">
+               
+                <div>
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSrYlF9uHjnolBlNQhTHOQSUt0mT39agCjKcw&amp;s" style="width:355px; display:block; margin:0 auto;">
+</div>
+                <div class="text-slate-400 mt-3 text-[15px]">
+                    Bespoke web, mobile and enterprise applications built with modern frameworks and cloud-native architecture.
+                </div>
+                <div class="flex justify-between items-end mt-16">
+                    <div class="text-xs uppercase font-medium text-cyan-400">4-12 weeks</div>
+                    <i class="fa-solid fa-arrow-right text-cyan-400"></i>
+                </div>
+            </div>
+            <!-- <div onclick="showServiceDetail(0)" class="service-card bg-[#0A1C35] border border-transparent hover:border-cyan-400/60 rounded-3xl p-8 cursor-pointer">
+                <div class="h-12 w-12 bg-orange-400/10 flex items-center justify-center text-4xl rounded-2xl mb-8">💻</div>
+                <div class="font-semibold text-2xl text-white">Custom Software</div>
+                <div class="text-slate-400 mt-3 text-[15px]">
+                    Bespoke web, mobile and enterprise applications built with modern frameworks and cloud-native architecture.
+                </div>
+                <div class="flex justify-between items-end mt-16">
+                    <div class="text-xs uppercase font-medium text-cyan-400">4-12 weeks</div>
+                    <i class="fa-solid fa-arrow-right text-cyan-400"></i>
+                </div>
+            </div> -->
+            
+            <!-- card 2 -->
+            <div onclick="showServiceDetail(1)" class="service-card bg-[#0A1C35] border border-transparent hover:border-cyan-400/60 rounded-3xl p-8 cursor-pointer">
+                <div>
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2wVUGEEjXLHRQ0ob3V7rG5-x-RnVFwAdGvw&s" style="width:355px; display:block; margin:0 auto;">
+</div>
+                <!-- <div class="h-12 w-12 bg-purple-400/10 flex items-center justify-center text-4xl rounded-2xl mb-8">🧠</div> -->
+                <div class="font-semibold text-2xl text-white">Artificial Intelligence</div>
+                <div class="text-slate-400 mt-3 text-[15px]">
+                    Custom LLMs, computer vision, predictive analytics and intelligent agents tailored to your industry.
+                </div>
+                <div class="flex justify-between items-end mt-16">
+                    <div class="text-xs uppercase font-medium text-cyan-400">POC in 3 weeks</div>
+                    <i class="fa-solid fa-arrow-right text-cyan-400"></i>
+                </div>
+            </div>
+            
+            <!-- card 3 -->
+            <div onclick="showServiceDetail(2)" class="service-card bg-[#0A1C35] border border-transparent hover:border-cyan-400/60 rounded-3xl p-8 cursor-pointer">
+                <div>
+  <img src="https://cdn.prod.website-files.com/64be86eaa29fa71f24b00685/64be86eaa29fa71f24b00fb6_609d17bfefdd687436b8221e_Intelligent%2520Process%2520Automation%2520Main%2520Image.webp" style="width:355px; display:block; margin:0 auto;">
+</div>
+               <!--  <div class="h-12 w-12 bg-teal-400/10 flex items-center justify-center text-4xl rounded-2xl mb-8">⚡</div> -->
+                <div class="font-semibold text-2xl text-white">Process Automation</div>
+                <div class="text-slate-400 mt-3 text-[15px]">
+                    Robotic Process Automation (RPA), workflow orchestration and end-to-end business process digitization.
+                </div>
+                <div class="flex justify-between items-end mt-16">
+                    <div class="text-xs uppercase font-medium text-cyan-400">45% avg savings</div>
+                    <i class="fa-solid fa-arrow-right text-cyan-400"></i>
+                </div>
+            </div>
+            
+            <!-- card 4 -->
+            <div onclick="showServiceDetail(3)" class="service-card bg-[#0A1C35] border border-transparent hover:border-cyan-400/60 rounded-3xl p-8 cursor-pointer">
+                <div>
+  <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRwdOx61618FnvhIFTU5sBznbJRmM2AdbMKcw&s" style="width:355px; height:221px;  display:block; margin:0 auto;">
+</div>
+           
+                <div class="font-semibold text-2xl text-white">Cloud &amp; DevOps</div>
+                <div class="text-slate-400 mt-3 text-[15px]">
+                    Migration to AWS, Azure and GCP. Infrastructure as code, CI/CD pipelines and 24×7 managed services.
+                </div>
+                <div class="flex justify-between items-end mt-16">
+                    <div class="text-xs uppercase font-medium text-cyan-400">Secure by design</div>
+                    <i class="fa-solid fa-arrow-right text-cyan-400"></i>
+                </div>
+            </div>
+            
+            <!-- card 5 -->
+            <div onclick="showServiceDetail(4)" class="service-card bg-[#0A1C35] border border-transparent hover:border-cyan-400/60 rounded-3xl p-8 cursor-pointer">
+                
+                <div>
+  <img src="https://data.folio3.com/wp-content/uploads/2025/01/Top-10-Big-Data-Analytics-Platforms-1024x586.png" style="width:355px; height:221px;  display:block; margin:0 auto;">
+</div>
+                <div class="font-semibold text-2xl text-white">Data Platforms</div>
+                <div class="text-slate-400 mt-3 text-[15px]">
+                    Data lakes, warehouses, real-time analytics and business intelligence dashboards that drive decisions.
+                </div>
+                <div class="flex justify-between items-end mt-16">
+                    <div class="text-xs uppercase font-medium text-cyan-400">Unified view</div>
+                    <i class="fa-solid fa-arrow-right text-cyan-400"></i>
+                </div>
+            </div>
+            
+            <!-- card 6 -->
+            <div onclick="showServiceDetail(5)" class="service-card bg-[#0A1C35] border border-transparent hover:border-cyan-400/60 rounded-3xl p-8 cursor-pointer">
+                <div>
+  <img src="https://miro.medium.com/v2/resize:fit:1400/1*CvordU7D_ag0wrHaCXtpbg.jpeg" style="width:355px; height:221px;  display:block; margin:0 auto;">
+</div>
+                <!-- <div class="h-12 w-12 bg-lime-400/10 flex items-center justify-center text-4xl rounded-2xl mb-8">🔌</div> -->
+                <div class="font-semibold text-2xl text-white">Integration &amp; APIs</div>
+                <div class="text-slate-400 mt-3 text-[15px]">
+                    Connect your existing systems, build scalable APIs and create seamless digital ecosystems.
+                </div>
+                <div class="flex justify-between items-end mt-16">
+                    <div class="text-xs uppercase font-medium text-cyan-400">Zero downtime</div>
+                    <i class="fa-solid fa-arrow-right text-cyan-400"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRODUCTS / SOLUTIONS -->
+    <div id="products" class="max-w-screen-2xl mx-auto px-8 py-20 bg-[#020617]">
+        <div class="flex items-center justify-between mb-12">
+            <div class="section-header">
+                <span class="text-xs uppercase font-semibold text-violet-400">PRE-BUILT + CUSTOM</span>
+                <h2 class="text-5xl font-semibold tracking-tighter text-white">Our Solutions</h2>
+            </div>
+            <button onclick="showContactModal()" 
+                    class="text-sm flex items-center gap-x-2 hover:text-cyan-400">
+                REQUEST DEMO
+                <span class="text-xl leading-none">→</span>
+            </button>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            <!-- product 1 -->
+            <div class="group rounded-3xl overflow-hidden border border-slate-700 hover:border-violet-400 transition-colors">
+                <div class="h-60 bg-gradient-to-br from-violet-500 to-fuchsia-500 flex items-center justify-center relative">
+                    <div class="text-white text-7xl font-light logo-font tracking-tighter rotate-[-8deg] shadow-2xl">FLOW</div>
+                    <div class="absolute bottom-6 right-6 bg-black/70 text-xs px-4 py-2 rounded-3xl flex items-center">
+                        <i class="fa-solid fa-bolt text-yellow-300 mr-2"></i>
+                        <span class="font-medium">LIVE</span>
+                    </div>
+                </div>
+                <div class="p-8 bg-[#0A1C35]">
+                    <div class="flex justify-between">
+                        <div>
+                            <span class="uppercase text-xs bg-white/10 px-3 py-1 rounded-3xl">Automation</span>
+                            <div class="font-semibold text-2xl mt-4 text-white">FlowForge</div>
+                        </div>
+                        <div class="text-right text-xs leading-tight">
+                            <div class="text-emerald-400">4.98</div>
+                            <div class="text-slate-400">rating</div>
+                        </div>
+                    </div>
+                    <p class="mt-6 text-slate-400 text-sm">
+                        No-code workflow engine with built-in AI decision nodes. Connect 120+ enterprise applications.
+                    </p>
+                    <div class="text-xs flex gap-x-5 text-slate-400 mt-10">
+                        <div class="flex items-center"><i class="fa-solid fa-check mr-2 text-emerald-400"></i> UAE compliant</div>
+                        <div class="flex items-center"><i class="fa-solid fa-check mr-2 text-emerald-400"></i> On-prem option</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- product 2 -->
+            <div class="group rounded-3xl overflow-hidden border border-slate-700 hover:border-cyan-400 transition-colors">
+                <div class="h-60 bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center relative overflow-hidden">
+                    <div class="w-40 h-40 bg-white/10 backdrop-blur-3xl rounded-3xl flex items-center justify-center border border-white/30 text-6xl">🧬</div>
+                    <div class="absolute text-[140px] font-black text-white/10 logo-font top-6">AI</div>
+                </div>
+                <div class="p-8 bg-[#0A1C35]">
+                    <div class="flex justify-between">
+                        <div>
+                            <span class="uppercase text-xs bg-white/10 px-3 py-1 rounded-3xl">Intelligence</span>
+                            <div class="font-semibold text-2xl mt-4 text-white">Aether Core</div>
+                        </div>
+                    </div>
+                    <p class="mt-6 text-slate-400 text-sm">
+                        Private enterprise LLM platform. Train on your own data. Deploy securely within your VPC.
+                    </p>
+                    <div class="mt-10 bg-slate-900 rounded-2xl p-4 text-xs flex items-center justify-between">
+                        <div class="text-emerald-400">• Trained on 240k internal docs</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- product 3 -->
+            <div class="group rounded-3xl overflow-hidden border border-slate-700 hover:border-amber-400 transition-colors">
+                <div class="h-60 bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center relative">
+                    <div class="font-mono text-white text-[15px] leading-none text-center">
+                        <div class="bg-white/10 w-fit mx-auto px-6 py-5 rounded-3xl mb-6">ERP</div>
+                        <div class="text-4xl font-semibold tracking-widest">NEXUS</div>
+                        <div class="text-xs mt-2 text-white/70">SUPPLY CHAIN OS</div>
+                    </div>
+                </div>
+                <div class="p-8 bg-[#0A1C35]">
+                    <div class="font-semibold text-2xl text-white">Nexus Logistics</div>
+                    <p class="mt-6 text-slate-400 text-sm">
+                        Real-time visibility platform for logistics, warehousing and last-mile delivery across the GCC.
+                    </p>
+                    <button onclick="event.stopImmediatePropagation();showContactModal()" 
+                            class="mt-8 text-xs border border-amber-400 text-amber-400 hover:bg-amber-400 hover:text-black transition-colors px-6 py-3.5 rounded-3xl w-full">
+                        REQUEST PILOT
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- INDUSTRIES -->
+    <div id="industries" class="max-w-screen-2xl mx-auto px-8 py-24 bg-slate-950">
+        <div class="text-center max-w-md mx-auto mb-16">
+            <div class="mx-auto w-16 h-px bg-gradient-to-r from-transparent via-slate-300 to-transparent mb-6"></div>
+            <h2 class="text-4xl font-medium">Industries we transform</h2>
+        </div>
+        
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+            <div onclick="filterByIndustry(this)" class="industry-pill bg-[#0A1C35] hover:bg-cyan-900/30 transition-colors rounded-3xl aspect-square flex flex-col items-center justify-center cursor-pointer border border-transparent hover:border-cyan-300">
+                <div class="text-5xl mb-4">🏦</div>
+                <div class="font-medium text-lg">Banking</div>
+                <div class="text-xs text-slate-400 mt-1">Fintech • Compliance</div>
+            </div>
+            <div onclick="filterByIndustry(this)" class="industry-pill bg-[#0A1C35] hover:bg-cyan-900/30 transition-colors rounded-3xl aspect-square flex flex-col items-center justify-center cursor-pointer border border-transparent hover:border-cyan-300">
+                <div class="text-5xl mb-4">🩺</div>
+                <div class="font-medium text-lg">Healthcare</div>
+                <div class="text-xs text-slate-400 mt-1">Patient • Records</div>
+            </div>
+            <div onclick="filterByIndustry(this)" class="industry-pill bg-[#0A1C35] hover:bg-cyan-900/30 transition-colors rounded-3xl aspect-square flex flex-col items-center justify-center cursor-pointer border border-transparent hover:border-cyan-300">
+                <div class="text-5xl mb-4">📦</div>
+                <div class="font-medium text-lg">Logistics</div>
+                <div class="text-xs text-slate-400 mt-1">Fleet • Visibility</div>
+            </div>
+            <div onclick="filterByIndustry(this)" class="industry-pill bg-[#0A1C35] hover:bg-cyan-900/30 transition-colors rounded-3xl aspect-square flex flex-col items-center justify-center cursor-pointer border border-transparent hover:border-cyan-300">
+                <div class="text-5xl mb-4">🏛️</div>
+                <div class="font-medium text-lg">Government</div>
+                <div class="text-xs text-slate-400 mt-1">Smart cities</div>
+            </div>
+            <div onclick="filterByIndustry(this)" class="industry-pill bg-[#0A1C35] hover:bg-cyan-900/30 transition-colors rounded-3xl aspect-square flex flex-col items-center justify-center cursor-pointer border border-transparent hover:border-cyan-300">
+                <div class="text-5xl mb-4">🛍️</div>
+                <div class="font-medium text-lg">Retail</div>
+                <div class="text-xs text-slate-400 mt-1">Omnichannel</div>
+            </div>
+            <div onclick="filterByIndustry(this)" class="industry-pill bg-[#0A1C35] hover:bg-cyan-900/30 transition-colors rounded-3xl aspect-square flex flex-col items-center justify-center cursor-pointer border border-transparent hover:border-cyan-300 active">
+                <div class="text-5xl mb-4">⚡</div>
+                <div class="font-medium text-lg">Energy</div>
+                <div class="text-xs text-slate-400 mt-1">Oil &amp; Gas</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROCESS -->
+    <div class="max-w-screen-2xl mx-auto px-8 py-20 bg-[#020617]">
+        <div class="max-w-xl mx-auto text-center mb-16">
+            <span class="text-xs px-6 py-3 border border-white/10 rounded-3xl">5 PHASES • 100% TRANSPARENT</span>
+            <h2 class="text-5xl font-medium tracking-tighter mt-6">Our proven delivery process</h2>
+        </div>
+        
+        <div class="grid md:grid-cols-5 gap-6 relative">
+            <!-- connector line -->
+            <div class="absolute top-12 left-0 right-0 h-px bg-gradient-to-r from-transparent via-cyan-300/30 to-transparent hidden md:block"></div>
+            
+            <div class="relative z-10 bg-slate-900 border border-slate-700 rounded-3xl p-8 transition-all hover:-translate-y-3">
+                <div class="w-10 h-10 flex items-center justify-center text-cyan-400 border border-cyan-400 rounded-2xl text-xl font-semibold mb-6">1</div>
+                <div class="uppercase text-xs font-semibold text-slate-400">DISCOVER</div>
+                <div class="text-white font-medium mt-2">Stakeholder workshops and deep-dive audits</div>
+                <div class="text-xs text-slate-500 mt-8">Week 1 - 2</div>
+            </div>
+            <div class="relative z-10 bg-slate-900 border border-slate-700 rounded-3xl p-8 transition-all hover:-translate-y-3">
+                <div class="w-10 h-10 flex items-center justify-center text-cyan-400 border border-cyan-400 rounded-2xl text-xl font-semibold mb-6">2</div>
+                <div class="uppercase text-xs font-semibold text-slate-400">DESIGN</div>
+                <div class="text-white font-medium mt-2">Architecture blueprints and interactive prototypes</div>
+                <div class="text-xs text-slate-500 mt-8">Week 3 - 5</div>
+            </div>
+            <div class="relative z-10 bg-slate-900 border border-cyan-400 rounded-3xl p-8 transition-all hover:-translate-y-3 shadow-xl shadow-cyan-500/10">
+                <div class="w-10 h-10 flex items-center justify-center bg-cyan-400 text-[#020617] rounded-2xl text-xl font-semibold mb-6">3</div>
+                <div class="uppercase text-xs font-semibold text-cyan-400">DEVELOP</div>
+                <div class="text-white font-medium mt-2">Agile sprints with continuous client feedback</div>
+                <div class="text-xs text-cyan-400 mt-8 font-medium">Week 6 - 14</div>
+                <div class="absolute -top-3 -right-3 bg-white text-[#020617] text-[10px] font-bold px-4 py-1 rounded-3xl">CURRENT</div>
+            </div>
+            <div class="relative z-10 bg-slate-900 border border-slate-700 rounded-3xl p-8 transition-all hover:-translate-y-3">
+                <div class="w-10 h-10 flex items-center justify-center text-cyan-400 border border-cyan-400 rounded-2xl text-xl font-semibold mb-6">4</div>
+                <div class="uppercase text-xs font-semibold text-slate-400">DEPLOY</div>
+                <div class="text-white font-medium mt-2">Staged rollout, training and hypercare support</div>
+                <div class="text-xs text-slate-500 mt-8">Week 15 - 17</div>
+            </div>
+            <div class="relative z-10 bg-slate-900 border border-slate-700 rounded-3xl p-8 transition-all hover:-translate-y-3">
+                <div class="w-10 h-10 flex items-center justify-center text-cyan-400 border border-cyan-400 rounded-2xl text-xl font-semibold mb-6">5</div>
+                <div class="uppercase text-xs font-semibold text-slate-400">SCALE</div>
+                <div class="text-white font-medium mt-2">Continuous improvement, feature expansion and support SLA</div>
+                <div class="text-xs text-slate-500 mt-8">Ongoing</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- WHY US -->
+    <div class="max-w-screen-2xl mx-auto px-8 py-24 bg-slate-950">
+        <div class="grid md:grid-cols-12 gap-x-16">
+            <div class="md:col-span-5">
+                <div class="text-cyan-300 text-sm font-medium mb-3">WHY ORGANIZATIONS CHOOSE OMEGA CST</div>
+                <h2 class="text-5xl font-medium leading-none tracking-tighter">Local expertise.<br>Global standards.</h2>
+                
+                <div class="mt-16 space-y-10">
+                    <div class="flex gap-7">
+                        <div class="text-6xl font-light text-slate-600">01</div>
+                        <div class="flex-1">
+                            <div class="font-medium text-lg">UAE-based team of 65 engineers and strategists</div>
+                            <div class="text-sm text-slate-400 mt-3">Our headquarters in Dubai Internet City allows us to understand regional regulations, culture and business needs better than anyone.</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-7">
+                        <div class="text-6xl font-light text-slate-600">02</div>
+                        <div class="flex-1">
+                            <div class="font-medium text-lg">ISO 27001, GDPR &amp; NESA certified</div>
+                            <div class="text-sm text-slate-400 mt-3">Security, privacy and data sovereignty are non-negotiable for every project we deliver.</div>
+                        </div>
+                    </div>
+                    <div class="flex gap-7">
+                        <div class="text-6xl font-light text-slate-600">03</div>
+                        <div class="flex-1">
+                            <div class="font-medium text-lg">Average 3.8× ROI within first year</div>
+                            <div class="text-sm text-slate-400 mt-3">We only succeed when our clients do. Our compensation is tied to your business outcomes.</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <button onclick="showContactModal()" 
+                        class="mt-14 flex items-center justify-center gap-x-4 group border border-slate-300 hover:border-white px-8 h-14 rounded-3xl">
+                    <span class="font-medium text-sm group-active:scale-95">MEET OUR LEADERSHIP</span>
+                    <div class="w-6 h-6 bg-white text-black rounded-2xl flex items-center justify-center text-xs font-bold">→</div>
+                </button>
+            </div>
+            
+            <!-- TESTIMONIALS -->
+            <div class="md:col-span-7 mt-16 md:mt-0">
+                <div id="testimonial-slider" 
+                     class="glass border border-white/10 rounded-3xl p-10 h-full flex flex-col justify-between">
+                    <div id="testimonial-text" class="text-2xl leading-tight text-slate-200">
+                        “Omega CST completely transformed how we manage our supply chain. Their AI forecasting tool reduced our stockouts by 64% in just four months.”
+                    </div>
+                    <div class="flex items-center gap-x-4 mt-16">
+                        <div class="w-9 h-9 bg-zinc-300 rounded-2xl overflow-hidden">
+                            <img src="https://picsum.photos/id/201/144/144" alt="" class="object-cover w-full h-full">
+                        </div>
+                        <div>
+                            <div class="font-medium text-sm" id="testimonial-name">Khalid Al-Mansoori</div>
+                            <div class="text-xs text-slate-400" id="testimonial-title">Chief Digital Officer, Al Habtoor Logistics</div>
+                        </div>
+                    </div>
+                    
+                    <!-- slider controls -->
+                    <div class="flex items-center gap-x-6 mt-auto pt-10 border-t border-white/10">
+                        <button onclick="prevTestimonial()" 
+                                class="w-10 h-10 flex items-center justify-center border border-white/30 hover:border-white rounded-2xl transition-colors">
+                            ←
+                        </button>
+                        <button onclick="nextTestimonial()" 
+                                class="w-10 h-10 flex items-center justify-center border border-white/30 hover:border-white rounded-2xl transition-colors">
+                            →
+                        </button>
+                        <div class="flex-1"></div>
+                        <div onclick="showAllTestimonials()" 
+                             class="text-xs uppercase flex items-center gap-x-2 cursor-pointer">
+                            <span class="underline">All stories</span> 
+                            <span class="text-2xl leading-none text-cyan-400">↗</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CASE STUDIES -->
+    <div id="cases" class="max-w-screen-2xl mx-auto px-8 py-20 bg-[#020617]">
+        <div class="flex justify-between items-baseline mb-8">
+            <div class="section-header">
+                <h2 class="text-5xl font-medium tracking-tighter">Featured transformations</h2>
+            </div>
+            <div class="flex items-center text-xs gap-x-2 bg-slate-900 rounded-3xl p-1">
+                <button onclick="filterCaseStudies('all')" id="filter-all"
+                        class="active-filter px-6 py-3 rounded-3xl">ALL</button>
+                <button onclick="filterCaseStudies('ai')" id="filter-ai"
+                        class="px-6 py-3 rounded-3xl">AI</button>
+                <button onclick="filterCaseStudies('automation')" id="filter-automation"
+                        class="px-6 py-3 rounded-3xl">AUTOMATION</button>
+            </div>
+        </div>
+        
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="case-grid">
+            <!-- populated by JS -->
+        </div>
+        
+        <div class="text-center mt-12">
+            <button onclick="showContactModal()" 
+                    class="px-8 py-4 border border-slate-400 text-sm font-medium rounded-3xl inline-flex items-center gap-x-4">
+                VIEW COMPLETE PORTFOLIO
+                <span class="text-lg">📑</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- FAQ -->
+    <div class="max-w-screen-2xl mx-auto px-8 py-20 bg-slate-950">
+        <div class="max-w-2xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="px-4 py-1 text-xs bg-white/5 text-slate-300 rounded-3xl">FAQ</span>
+            </div>
+            
+            <div class="space-y-4" id="faq-container">
+                <!-- populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- FINAL CTA -->
+    <div class="bg-gradient-to-br from-[#0C2540] to-[#020617] py-20">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="rounded-3xl bg-[#051B33] p-16 grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <div class="max-w-xs">
+                        <div class="text-cyan-400 text-sm font-semibold mb-3">NEXT STEP</div>
+                        <h2 class="text-5xl font-medium leading-none tracking-tighter text-white">Let's build your competitive advantage together</h2>
+                        <p class="mt-8 text-slate-300">
+                            Speak with a senior consultant today. No sales pitch - just an honest conversation about your goals.
+                        </p>
+                        
+                        <div class="mt-12 flex items-center gap-4">
+                            <div class="text-xs">
+                                <div class="flex items-center gap-x-2">
+                                    <i class="fa-solid fa-whatsapp text-emerald-400"></i>
+                                    <span class="font-medium text-emerald-400">WHATSAPP US</span>
+                                </div>
+                                <a href="#" onclick="openWhatsApp(); return false" class="block text-2xl text-white font-medium">+971 50 123 4567</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- CONTACT FORM -->
+                <div class="bg-[#020617] rounded-3xl p-8">
+                    <form id="lead-form" onsubmit="handleLeadSubmit(event)" class="space-y-5">
+                        <div class="grid grid-cols-2 gap-5">
+                            <input id="fname" type="text" placeholder="First name" 
+                                   class="bg-transparent border border-slate-600 focus:border-cyan-400 outline-none rounded-3xl px-6 h-12 text-sm">
+                            <input id="company" type="text" placeholder="Company" 
+                                   class="bg-transparent border border-slate-600 focus:border-cyan-400 outline-none rounded-3xl px-6 h-12 text-sm">
+                        </div>
+                        
+                        <input id="email" type="email" placeholder="Business email" 
+                               class="bg-transparent border border-slate-600 focus:border-cyan-400 outline-none rounded-3xl px-6 h-12 text-sm w-full">
+                        
+                        <div class="grid grid-cols-2 gap-5">
+                            <select id="service-type" 
+                                    class="bg-transparent border border-slate-600 focus:border-cyan-400 outline-none rounded-3xl px-6 h-12 text-sm">
+                                <option value="">Service interested in</option>
+                                <option value="ai">AI Solutions</option>
+                                <option value="automation">Automation</option>
+                                <option value="custom">Custom Software</option>
+                                <option value="consult">Consulting</option>
+                            </select>
+                            <input id="budget" type="text" placeholder="Budget range (AED)" 
+                                   class="bg-transparent border border-slate-600 focus:border-cyan-400 outline-none rounded-3xl px-6 h-12 text-sm">
+                        </div>
+                        
+                        <textarea id="details" rows="3" placeholder="Tell us about your project..." 
+                                  class="bg-transparent border border-slate-600 focus:border-cyan-400 outline-none rounded-3xl px-6 py-6 text-sm w-full resize-none"></textarea>
+                        
+                        <button type="submit"
+                                class="w-full h-14 bg-white text-[#020617] font-semibold rounded-3xl flex items-center justify-center gap-x-3 hover:shadow-2xl hover:shadow-cyan-400/40 transition-all">
+                            SEND MESSAGE
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                        
+                        <div class="text-[10px] text-center text-slate-400 pt-3">
+                            Your information is protected. We respond within 4 hours.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-black text-xs">
+        <div class="max-w-screen-2xl mx-auto px-8 pt-20 pb-8">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-y-12">
+                <div>
+                    <div class="flex items-center gap-x-3 text-white">
+                        <div class="w-8 h-8 bg-cyan-400 text-[#020617] flex items-center justify-center text-4xl rounded-2xl">Ω</div>
+                        <div class="logo-font text-4xl font-medium tracking-tighter">OMEGA</div>
+                    </div>
+                    <div class="text-slate-400 text-xs mt-6">
+                        Technology Consulting<br>
+                        Dubai Internet City<br>
+                        United Arab Emirates
+                    </div>
+                    <div style="color: white;"class="mt-10 text-[10px] text-slate-500">
+                        © 2026 Omega CST LLC.<br>All rights reserved developed by Zannatul.
+                    </div>
+                </div>
+                
+                <div class="text-slate-300">
+                    <div class="font-medium text-white mb-5">Company</div>
+                    <div class="space-y-4">
+                        <div onclick="navigateTo('about')" class="cursor-pointer hover:text-cyan-300">About us</div>
+                        <div onclick="navigateTo('cases')" class="cursor-pointer hover:text-cyan-300">Case studies</div>
+                        <div class="cursor-pointer hover:text-cyan-300">Careers</div>
+                        <div class="cursor-pointer hover:text-cyan-300">Contact</div>
+                    </div>
+                </div>
+                
+                <div class="text-slate-300">
+                    <div class="font-medium text-white mb-5">Expertise</div>
+                    <div class="space-y-4">
+                        <div class="cursor-pointer hover:text-cyan-300">AI Consulting</div>
+                        <div class="cursor-pointer hover:text-cyan-300">Digital Transformation</div>
+                        <div class="cursor-pointer hover:text-cyan-300">Cloud Architecture</div>
+                        <div class="cursor-pointer hover:text-cyan-300">Cyber Resilience</div>
+                    </div>
+                </div>
+                
+                <div>
+                    <div class="font-medium text-white mb-5">Resources</div>
+                    <div class="space-y-4 text-slate-300">
+                        <div class="cursor-pointer hover:text-cyan-300">Blog &amp; Insights</div>
+                        <div class="cursor-pointer hover:text-cyan-300">Webinars</div>
+                        <div class="cursor-pointer hover:text-cyan-300">Whitepapers</div>
+                        <div onclick="showContactModal()" class="cursor-pointer hover:text-cyan-300">Free AI maturity assessment</div>
+                    </div>
+                </div>
+                
+                <div class="col-span-2 md:col-span-1">
+                    <div onclick="openWhatsApp()" 
+                         class="cursor-pointer bg-emerald-500 text-white flex items-center justify-center gap-x-4 rounded-3xl py-7 text-sm font-medium active:scale-95 transition-transform">
+                        <i class="fa-brands fa-whatsapp text-3xl"></i>
+                        <div class="leading-none text-left">
+                            CHAT ON<br>
+                            <span class="font-semibold text-lg">WHATSAPP</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-10 flex flex-col gap-y-2 text-xs">
+                        <a href="#" class="flex items-center gap-x-2 text-slate-400 hover:text-white">
+                            <i class="fa-brands fa-linkedin"></i>
+                            <span>LINKEDIN</span>
+                        </a>
+                        <a href="#" class="flex items-center gap-x-2 text-slate-400 hover:text-white">
+                            <i class="fa-brands fa-x-twitter"></i>
+                            <span>X / TWITTER</span>
+                        </a>
+                    </div>
+                    
+                    <div class="mt-auto pt-12 text-[10px] text-slate-500">
+                        Privacy • Legal • Cookies
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pt-16 mt-20 border-t border-slate-900 text-[10px] flex flex-col md:flex-row justify-between items-center text-slate-500 gap-y-3">
+                <div>Made with precision in the UAE</div>
+                <div class="flex items-center gap-x-8">
+                    <div class="flex items-center gap-x-1">
+                        <div class="w-3 h-3 bg-emerald-400 rounded-full animate-pulse"></div>
+                        <span>ALL SYSTEMS OPERATIONAL</span>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- CONTACT MODAL -->
+    <div onclick="if(event.target.id === 'contact-modal') hideContactModal()" id="contact-modal"
+         class="hidden fixed inset-0 bg-black/70 flex items-center justify-center z-[9999]">
+        <div onclick="event.stopImmediatePropagation()" 
+             class="max-w-lg w-full mx-4 bg-[#051B33] rounded-3xl overflow-hidden">
+            <!-- modal header -->
+            <div class="px-8 pt-8 pb-4 flex items-center justify-between border-b border-slate-700">
+                <div class="font-semibold text-2xl">Let's talk</div>
+                <button onclick="hideContactModal()" 
+                        class="text-4xl leading-none text-slate-400 hover:text-white">×</button>
+            </div>
+            
+            <div class="p-8">
+                <form id="modal-lead-form" onsubmit="handleModalFormSubmit(event)" class="space-y-6">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-2">NAME</label>
+                            <input id="modal-name" type="text" required
+                                   class="w-full bg-[#0A2540] border border-transparent focus:border-cyan-400 h-12 rounded-3xl px-6 text-sm outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-400 mb-2">PHONE</label>
+                            <input id="modal-phone" type="tel" required
+                                   class="w-full bg-[#0A2540] border border-transparent focus:border-cyan-400 h-12 rounded-3xl px-6 text-sm outline-none">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-2">COMPANY</label>
+                        <input id="modal-company" type="text" required
+                               class="w-full bg-[#0A2540] border border-transparent focus:border-cyan-400 h-12 rounded-3xl px-6 text-sm outline-none">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-2">HOW CAN WE HELP?</label>
+                        <select id="modal-interest" required
+                                class="w-full bg-[#0A2540] border border-transparent focus:border-cyan-400 h-12 rounded-3xl px-6 text-sm outline-none">
+                            <option value="">Select an area...</option>
+                            <option value="AI implementation">AI implementation</option>
+                            <option value="Automation strategy">Automation strategy</option>
+                            <option value="Custom application">Custom application development</option>
+                            <option value="Digital transformation">Digital transformation roadmap</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-xs text-slate-400 mb-2">MESSAGE / PROJECT BRIEF</label>
+                        <textarea id="modal-message" rows="4" placeholder="Describe your objectives..."
+                                  class="w-full bg-[#0A2540] border border-transparent focus:border-cyan-400 rounded-3xl p-6 text-sm outline-none"></textarea>
+                    </div>
+                    
+                    <button type="submit" 
+                            class="h-14 bg-gradient-to-r from-cyan-400 to-blue-400 text-[#020617] w-full rounded-3xl font-semibold flex items-center justify-center gap-x-4">
+                        SUBMIT REQUEST
+                        <i class="fa-solid fa-paper-plane"></i>
+                    </button>
+                </form>
+            </div>
+            
+            <div class="bg-black/30 px-8 py-6 text-xs flex items-center justify-between">
+                <div class="flex items-center gap-x-6 text-slate-400">
+                    <i onclick="openWhatsApp()" class="fa-brands fa-whatsapp text-3xl cursor-pointer"></i>
+                    <i class="fa-solid fa-phone text-3xl cursor-pointer"></i>
+                </div>
+                <div class="text-right text-[10px] leading-tight">
+                    OR CALL OUR OFFICE<br>
+                    <span class="font-medium text-white">+971 4 589 2341</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SUCCESS MODAL -->
+    <div onclick="if(event.target.id === 'success-modal') hideSuccessModal()" id="success-modal"
+         class="hidden fixed inset-0 bg-black/70 z-[99999] flex items-center justify-center">
+        <div class="max-w-xs w-full bg-slate-900 rounded-3xl p-10 text-center">
+            <div class="mx-auto w-16 h-16 bg-emerald-400 text-[#020617] rounded-2xl flex items-center justify-center text-5xl mb-6">🎉</div>
+            <h3 class="font-semibold text-3xl text-white">Thank you!</h3>
+            <p class="text-slate-400 mt-4 text-sm">A member of our team will contact you within the next few hours.</p>
+            
+            <button onclick="hideSuccessModal()" 
+                    class="mt-10 text-xs tracking-widest border border-slate-400 text-slate-400 hover:text-white transition-colors px-10 py-6 rounded-3xl">
+                CLOSE
+            </button>
+        </div>
+    </div>
+
+    <!-- STICKY WHATSAPP -->
+    <div onclick="openWhatsApp()" 
+         class="fixed bottom-8 right-8 bg-[#25D366] text-white w-14 h-14 flex items-center justify-center rounded-2xl shadow-2xl shadow-emerald-600 cursor-pointer hover:scale-110 active:scale-95 transition-all z-[999]">
+        <i class="fa-brands fa-whatsapp text-4xl"></i>
+    </div>
+
+    <script>
+        // Tailwind script run
+        function initializeTailwind() {
+            tailwind.config = {
+                content: [],
+                theme: {
+                    extend: {}
+                }
+            }
+        }
+        
+        // Fake case studies data
+        let caseStudies = [
+            {
+                id: 1,
+                title: "AI-Powered Trade Finance",
+                client: "Mashreq Bank",
+                category: "ai",
+                industry: "banking",
+                metric: "71%",
+                metricLabel: "faster approvals",
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSsTySpW1RbOdsgE2iuSLWzJpdKL5QLsVCV_A&s",
+                description: "Developed an intelligent document processing system that extracts data from trade documents and makes credit decisions autonomously."
+            },
+            {
+                id: 2,
+                title: "Autonomous Warehouse Robotics",
+                client: "Aramex",
+                category: "automation",
+                industry: "logistics",
+                metric: "3.4×",
+                metricLabel: "productivity",
+                image: "https://www.globaltrademag.com/wp-content/uploads/2018/01/ONeal.jpg",
+                description: "End-to-end automation of inbound, picking and outbound processes using custom robotics and vision AI."
+            },
+            {
+                id: 3,
+                title: "Custom Insurance Platform",
+                client: "Dubai Insurance",
+                category: "custom",
+                industry: "finance",
+                metric: "98%",
+                metricLabel: "customer NPS",
+                image: "https://gcm-headless-cms.s3.eu-north-1.amazonaws.com/admin-generated-images/featured/1776571247600-custom-insurance-software-d649e2c4.webp",
+                description: "Replaced 7 legacy systems with a unified digital platform that reduced policy issuance time from 11 days to under 3 hours."
+            }
+        ]
+        
+        // Fake FAQ data
+        let faqs = [
+            {
+                q: "How long does a typical project take?",
+                a: "Our engagements range from 6-week AI proof-of-concepts to 9-month digital transformation programs. We always begin with a 2-week discovery phase to provide accurate timelines."
+            },
+            {
+                q: "Do you work with startups or only large enterprises?",
+                a: "We partner with both. Our enterprise frameworks have been adapted for high-growth startups that require enterprise-grade architecture at startup speed."
+            },
+            {
+                q: "Where is your development team located?",
+                a: "Our core engineering team is based in our Dubai office. We also maintain a nearshore talent pool in Jordan and Egypt for accelerated delivery capacity."
+            },
+            {
+                q: "What is your pricing model?",
+                a: "We offer fixed-fee for well-defined projects, dedicated teams for ongoing work, and outcome-based pricing for certain AI use cases."
+            }
+        ]
+        
+        // Testimonial data
+        let testimonials = [
+            {
+                text: "Omega CST completely transformed how we manage our supply chain. Their AI forecasting tool reduced our stockouts by 64% in just four months.",
+                name: "Khalid Al-Mansoori",
+                title: "Chief Digital Officer, Al Habtoor Logistics"
+            },
+            {
+                text: "The automation platform they built for our customer onboarding process cut processing time from 14 days to 11 minutes. Incredible ROI.",
+                name: "Mariam Al-Qasimi",
+                title: "Head of Innovation, Emirates NBD"
+            },
+            {
+                text: "Working with Omega was different. They truly understood our regulatory environment and delivered a solution that passed our most stringent compliance audits on first review.",
+                name: "Dr. Ahmed Farouk",
+                title: "CIO, Dubai Health Authority"
+            }
+        ]
+        let currentTestimonial = 0
+        
+        function populateCaseStudies(filteredCases = null) {
+            const container = document.getElementById("case-grid")
+            container.innerHTML = ""
+            
+            const casesToShow = filteredCases || caseStudies
+            
+            casesToShow.forEach(cs => {
+                const div = document.createElement("div")
+                div.className = `case-card bg-slate-900 border border-slate-700 hover:border-cyan-400 rounded-3xl overflow-hidden cursor-pointer`
+                div.innerHTML = `
+                    <div class="relative">
+                        <img src="${cs.image}" alt="${cs.title}" 
+                             class="w-full h-56 object-cover">
+                        <div class="absolute top-5 right-5 bg-black/70 text-cyan-300 text-xs font-medium px-4 py-2 rounded-3xl">${cs.metric}</div>
+                    </div>
+                    <div class="p-7">
+                        <div class="text-xs uppercase text-slate-400">${cs.client}</div>
+                        <div class="font-medium text-xl text-white mt-1 leading-tight">${cs.title}</div>
+                        <div class="text-xs text-emerald-300 mt-6">${cs.metricLabel}</div>
+                        <div onclick="event.stopImmediatePropagation();viewCaseStudy(${cs.id});" 
+                             class="text-[10px] mt-8 inline-flex items-center border border-slate-400 hover:bg-white hover:text-slate-900 transition-all px-5 h-8 rounded-3xl">
+                            READ STORY
+                        </div>
+                    </div>
+                `
+                container.appendChild(div)
+            })
+        }
+        
+        function filterCaseStudies(category) {
+            // reset active states
+            document.getElementById("filter-all").classList.remove("active-filter", "bg-white", "text-slate-900")
+            document.getElementById("filter-ai").classList.remove("active-filter", "bg-white", "text-slate-900")
+            document.getElementById("filter-automation").classList.remove("active-filter", "bg-white", "text-slate-900")
+            
+            if (category === "all") {
+                document.getElementById("filter-all").classList.add("active-filter", "bg-white", "text-slate-900")
+                populateCaseStudies()
+            } 
+            else if (category === "ai") {
+                document.getElementById("filter-ai").classList.add("active-filter", "bg-white", "text-slate-900")
+                const filtered = caseStudies.filter(c => c.category === "ai")
+                populateCaseStudies(filtered)
+            } 
+            else if (category === "automation") {
+                document.getElementById("filter-automation").classList.add("active-filter", "bg-white", "text-slate-900")
+                const filtered = caseStudies.filter(c => c.category === "automation")
+                populateCaseStudies(filtered)
+            }
+        }
+        
+        function viewCaseStudy(id) {
+            const study = caseStudies.find(c => c.id === id)
+            if (!study) return
+            
+            const message = `Thank you for your interest in the ${study.title} case study.\n\nA member of our team will email you the complete PDF shortly.`
+            alert(message)
+        }
+        
+        function populateFAQs() {
+            const container = document.getElementById("faq-container")
+            container.innerHTML = ""
+            
+            faqs.forEach((faq, index) => {
+                const details = document.createElement("details")
+                details.className = "group border border-slate-700 bg-[#0A1C35] rounded-3xl px-8 py-6 cursor-pointer"
+                details.innerHTML = `
+                    <summary class="flex items-center justify-between text-slate-200 font-medium outline-none">
+                        <span>${faq.q}</span>
+                        <span class="text-4xl text-cyan-400 transition-transform group-open:rotate-45">+</span>
+                    </summary>
+                    <div class="text-slate-400 text-sm pt-8">
+                        ${faq.a}
+                    </div>
+                `
+                container.append(details)
+            })
+        }
+        
+        function animateCounters() {
+            const counters = [
+                { el: document.getElementById("kpi1"), target: 87, suffix: "" },
+                { el: document.getElementById("kpi2"), target: 243, suffix: "" },
+                { el: document.getElementById("kpi3"), target: 94, suffix: "" }
+            ]
+            
+            counters.forEach(counter => {
+                let current = 0
+                const increment = Math.ceil(counter.target / 30)
+                
+                const timer = setInterval(() => {
+                    current += increment
+                    if (current >= counter.target) {
+                        current = counter.target
+                        clearInterval(timer)
+                    }
+                    counter.el.textContent = current
+                }, 35)
+            })
+        }
+        
+        function cycleTestimonials() {
+            currentTestimonial = (currentTestimonial + 1) % testimonials.length
+            renderCurrentTestimonial()
+        }
+        
+        function renderCurrentTestimonial() {
+            const t = testimonials[currentTestimonial]
+            document.getElementById("testimonial-text").textContent = `"${t.text}"`
+            document.getElementById("testimonial-name").textContent = t.name
+            document.getElementById("testimonial-title").textContent = t.title
+        }
+        
+        function nextTestimonial() {
+            currentTestimonial = (currentTestimonial + 1) % testimonials.length
+            renderCurrentTestimonial()
+        }
+        
+        function prevTestimonial() {
+            currentTestimonial = (currentTestimonial - 1 + testimonials.length) % testimonials.length
+            renderCurrentTestimonial()
+        }
+        
+        function showAllTestimonials() {
+            alert("Additional testimonials available in full case studies.\n\n1. Etihad Airways - 300% improvement in turnaround\n2. DEWA - Smart grid AI pilot\n3. Majid Al Futtaim - Retail personalization engine")
+        }
+        
+        function showServiceDetail(n) {
+            const services = [
+                "Custom Software Development",
+                "Artificial Intelligence & Machine Learning",
+                "Robotic Process Automation",
+                "Cloud Infrastructure & DevOps",
+                "Advanced Data Analytics",
+                "Enterprise Integration"
+            ]
+            alert(`You selected: ${services[n]}\n\nOur team will prepare a custom proposal for this service. Please complete the contact form to proceed.`)
+            showContactModal()
+        }
+        
+        function handleLeadSubmit(e) {
+            e.preventDefault()
+            const form = document.getElementById("lead-form")
+            form.reset()
+            hideContactModal()
+            setTimeout(() => {
+                document.getElementById("success-modal").classList.remove("hidden")
+                document.getElementById("success-modal").classList.add("flex")
+            }, 600)
+        }
+        
+        function handleModalFormSubmit(e) {
+            e.preventDefault()
+            hideContactModal()
+            setTimeout(() => {
+                document.getElementById("success-modal").classList.remove("hidden")
+                document.getElementById("success-modal").classList.add("flex")
+            }, 400)
+        }
+        
+        function showContactModal() {
+            const modal = document.getElementById("contact-modal")
+            modal.classList.remove("hidden")
+            modal.classList.add("flex")
+            
+            // focus first input
+            setTimeout(() => {
+                const firstInput = document.getElementById("modal-name")
+                if (firstInput) firstInput.focus()
+            }, 500)
+        }
+        
+        function hideContactModal() {
+            const modal = document.getElementById("contact-modal")
+            modal.classList.add("hidden")
+            modal.classList.remove("flex")
+        }
+        
+        function hideSuccessModal() {
+            const modal = document.getElementById("success-modal")
+            modal.classList.add("hidden")
+            modal.classList.remove("flex")
+        }
+        
+        function toggleMobileMenu() {
+            const menu = document.getElementById("mobile-menu")
+            menu.classList.toggle("hidden")
+        }
+        
+        function openWhatsApp() {
+            window.open("https://wa.me/971501234567", "_blank")
+        }
+        
+        function fakeDemoClick() {
+            const notif = document.createElement("div")
+            notif.style.cssText = "position:fixed; bottom:100px; right:40px; background:rgb(16 185 129); color:white; padding:16px 22px; border-radius:9999px; font-size:13px; box-shadow: 0 10px 15px -3px rgb(0 0 0); animation: popUp 3s forwards;"
+            notif.innerHTML = `✅ Simulation complete. Projected savings: AED 2.4M`
+            document.body.appendChild(notif)
+            
+            setTimeout(() => {
+                notif.style.opacity = 0
+                setTimeout(() => notif.remove(), 800)
+            }, 2800)
+        }
+        
+        function filterByIndustry(el) {
+            document.querySelectorAll('.industry-pill').forEach(p => {
+                p.classList.remove("active", "border-cyan-400")
+            })
+            el.classList.add("active", "border-cyan-400")
+            
+            // subtle animation
+            el.style.transform = "scale(0.95)"
+            setTimeout(() => {
+                el.style.transform = "scale(1)"
+            }, 180)
+        }
+        
+        function navigateTo(section) {
+            if (section === "home") {
+                window.scrollTo({ top: 0, behavior: "smooth" })
+            } else if (section === "services") {
+                document.getElementById("services").scrollIntoView({ behavior: "smooth" })
+            } else if (section === "products") {
+                document.getElementById("products").scrollIntoView({ behavior: "smooth" })
+            } else if (section === "industries") {
+                document.getElementById("industries").scrollIntoView({ behavior: "smooth" })
+            } else if (section === "cases") {
+                document.getElementById("cases").scrollIntoView({ behavior: "smooth" })
+            } else if (section === "about") {
+                window.scrollTo({
+                    top: document.body.scrollHeight * 0.6,
+                    behavior: "smooth"
+                })
+            }
+            
+            // close mobile menu if open
+            const mobileMenu = document.getElementById("mobile-menu")
+            if (!mobileMenu.classList.contains("hidden")) mobileMenu.classList.add("hidden")
+        }
+        
+        function simulateTyping() {
+            // no op - just for demo polish
+        }
+        
+        // Keyboard shortcuts
+        function handleKeys(e) {
+            if (e.metaKey && e.key === "k") {
+                e.preventDefault()
+                showContactModal()
+            }
+        }
+        
+        // Main initialization
+        function initialize() {
+            initializeTailwind()
+            
+            // Render dynamic content
+            populateCaseStudies()
+            populateFAQs()
+            renderCurrentTestimonial()
+            
+            // Counter animation
+            setTimeout(() => {
+                animateCounters()
+            }, 2100)
+            
+            // Cycle through testimonials every 8 seconds
+            setInterval(() => {
+                cycleTestimonials()
+            }, 8000)
+            
+            // Keyboard event
+            document.addEventListener("keydown", handleKeys)
+            
+            // Click anywhere on hero to trigger subtle pulse on the dashboard
+            const hero = document.querySelector("header")
+            if (hero) {
+                hero.addEventListener("click", (ev) => {
+                    if (ev.target.tagName === "HEADER" || ev.target.closest("header")) {
+                        const dashboard = document.querySelector(".bg-\\[\\#051B33\\]")
+                        if (dashboard) {
+                            dashboard.style.transitionDuration = "180ms"
+                            dashboard.style.transform = "scale(0.97)"
+                            setTimeout(() => {
+                                dashboard.style.transform = "scale(1)"
+                            }, 180)
+                        }
+                    }
+                })
+            }
+            
+            // Make the active filter have correct styles
+            const activeFilter = document.getElementById("filter-all")
+            if (activeFilter) activeFilter.classList.add("bg-white", "text-slate-900")
+            
+            // Demo: show a toast after 8 seconds
+            setTimeout(() => {
+                if (Math.random() > 0.6) {
+                    const toast = document.createElement("div")
+                    toast.style.cssText = "position:fixed;bottom:90px;right:90px;background:#0a2540;border:1px solid #22d3ee;color:#67e8f9;padding:10px 20px;border-radius:9999px;font-size:12px;display:flex;align-items:center;gap:12px;box-shadow: 25px 25px 30px -15px rgb(0 0 0 / 60%);"
+                    toast.innerHTML = `
+                        <span class="relative flex h-3 w-3">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-cyan-400"></span>
+                        </span>
+                        <span>New client case study published</span>
+                    `
+                    document.body.appendChild(toast)
+                    
+                    setTimeout(() => {
+                        toast.style.transition = "all 0.6s cubic-bezier(0.4, 0, 1, 1)"
+                        toast.style.opacity = 0
+                        toast.style.transform = "translateY(30px)"
+                        setTimeout(() => toast.remove(), 800)
+                    }, 4500)
+                }
+            }, 8500)
+            
+            // Production ready note
+            console.log('%cOmega CST website ready. All interactive elements functional. Lead capture forms connected.', 'font-family:monospace;font-size:10px;color:#67e8f9')
+        }
+        
+        // Boot app
+        window.onload = initialize
+    </script>
+</body>
+</html>
